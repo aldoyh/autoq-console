@@ -4,6 +4,8 @@ import 'package:myapp/theme.dart';
 import 'package:myapp/rundown.dart';
 import 'package:myapp/template.dart'; // Import the new template file
 import 'package:myapp/rundown_item.dart'; // Import the new rundown_item file
+import 'dart:developer' as developer;
+
 
 void main() {
   runApp(
@@ -127,7 +129,8 @@ class ProjectScreen extends StatelessWidget {
               );
             },
           );
-        },\n      ),
+        },
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           showDialog(
@@ -464,8 +467,12 @@ class _TemplateEditorState extends State<TemplateEditor> {
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Text(field.label, style: const TextStyle(fontWeight: FontWeight.bold)), const SizedBox(height: 4)],
-          ), // This is where the error occurs
+            children: [
+              Text(field.label, style: const TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              _buildFieldWidget(field), // Use the _buildFieldWidget here
+            ],
+          ),
         );
       }).toList(),
     );
@@ -504,16 +511,14 @@ class _TemplateEditorState extends State<TemplateEditor> {
       case TemplateFieldType.imagePicker:
         return ElevatedButton(
           onPressed: () {
-            // TODO: Implement image picking functionality
-            print('Image picker for ${field.label}');
+            developer.log('Image picker for ${field.label}', name: 'TemplateEditor');
           },
           child: Text('Select ${field.label}'),
         );
       case TemplateFieldType.colorPicker:
         return ElevatedButton(
           onPressed: () {
-            // TODO: Implement color picking functionality
-            print('Color picker for ${field.label}');
+            developer.log('Color picker for ${field.label}', name: 'TemplateEditor');
           },
           child: Text('Select ${field.label}'),
         );
@@ -523,8 +528,6 @@ class _TemplateEditorState extends State<TemplateEditor> {
           keyboardType: TextInputType.number,
           decoration: InputDecoration(hintText: field.label),
         );
-      default:
-        return Text('Unsupported field type: ${field.type}');
     }
   }
 
